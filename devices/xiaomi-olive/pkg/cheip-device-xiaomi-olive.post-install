@@ -1,13 +1,19 @@
 #!/bin/sh
 # Services in the default runlevel. While an image is built, rc-update may
-# not be installed yet: then the runlevel link is made by hand
+# not be installed yet: then the runlevel link is made by hand.
+# Every step is guarded: an init script that is not there yet (or rc-update
+# failing in a chroot) must never make the package installation fail.
+set +e
 enable() {
 	if command -v rc-update >/dev/null 2>&1; then
-		rc-update add "$1" default >/dev/null 2>&1 && return
+		if rc-update add "$1" default >/dev/null 2>&1; then
+			return 0
+		fi
 	fi
 	[ -e "/etc/init.d/$1" ] || return 0
-	mkdir -p /etc/runlevels/default
-	ln -sf "/etc/init.d/$1" "/etc/runlevels/default/$1"
+	mkdir -p /etc/runlevels/default 2>/dev/null || return 0
+	ln -sf "/etc/init.d/$1" "/etc/runlevels/default/$1" 2>/dev/null || return 0
+	return 0
 }
 # The services cheip-shell and postmarketos-ui-cheip turn on in their own
 # post-install. Neither depends on openrc, and with this package in the image
