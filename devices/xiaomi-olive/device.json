@@ -1,0 +1,26 @@
+{
+  "name": "Xiaomi Redmi 8",
+  "soc": "Snapdragon 439 (SDM439)",
+  "ram": "3 GB or 4 GB",
+  "codename": "xiaomi-olive",
+  "arch": "aarch64",
+  "pmos_device": "qcom-msm89x7",
+  "status": "port",
+  "maintainer": "15502066290",
+  "works": [],
+  "missing": [
+    "display",
+    "touch",
+    "backlight",
+    "gpu",
+    "charging",
+    "battery",
+    "audio",
+    "modem",
+    "camera",
+    "sensors",
+    "suspend"
+  ],
+  "install": "fastboot",
+  "notes": "Snapdragon 439 (SDM439), Adreno 505, 720x1520 IPS (Ilitek ILI9881H TDDI), 3/4 GB RAM. Uses the generic postmarketOS port qcom-msm89x7 (linux-postmarketos-qcom-msm89x7 7.1.3) started by lk2nd-msm8952 from the boot partition, with the minimal DTBO from armdebug/dtbo-lk2nd flashed to dtbo; Cheip OS lives on userdata. The mainline sdm439-xiaomi-olive.dts is bring-up only: simple-framebuffer (no panel node, no backlight), no touchscreen, no charger or fuel gauge, no audio. So nothing is marked as working yet. Hardware identified on the porting unit: touch Ilitek TDDI on SPI3.0 (reset GPIO 64, IRQ GPIO 65), panel ILI9881H 720x1520 video mode, backlight KTD3137 on i2c 5-0037, speaker amplifier AW87519 on i2c 2-0058, IR LED on SPI6.0, vibration and keys already in the mainline DTS. The vendor device tree (MiCode/Xiaomi_Kernel_OpenSource, branch olive-q-oss) has the panel init sequence, touch and PMI632 charger nodes to port into mainline."
+}

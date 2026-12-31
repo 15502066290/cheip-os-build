@@ -1,0 +1,53 @@
+{
+  "_": "Install steps for the Redmi 8 (olive). Minimal DTBO to dtbo, lk2nd to boot, Cheip OS to userdata. MIUI (or whatever ROM is on the phone) is replaced.",
+  "methods": {
+    "fastboot": {
+      "name": {
+        "en": "Install to the internal memory (DTBO + lk2nd + fastboot)"
+      },
+      "summary": {
+        "en": "Replaces the ROM on the phone. A minimal DTBO goes to dtbo, lk2nd to boot, and lk2nd starts Cheip OS from the userdata partition."
+      },
+      "requirements": {
+        "en": [
+          "Redmi 8 (olive). Not the Redmi 8A (olivelite) or 8A Dual (olivewood) without checking the files for those phones first",
+          "The bootloader unlocked (Mi Unlock)",
+          "A USB data cable and fastboot on the computer",
+          "dtbo-xiaomi-olive.img (minimal DTBO from armdebug/dtbo-lk2nd)",
+          "lk2nd-msm8952.img from the lk2nd releases",
+          "Battery charged to at least 50%",
+          "A backup: everything on the phone is erased"
+        ]
+      },
+      "steps": [
+        {
+          "title": { "en": "Start fastboot" },
+          "body": { "en": "With the phone off, hold Volume Down + Power until the fastboot screen appears. Connect the cable." }
+        },
+        {
+          "title": { "en": "Write the minimal DTBO" },
+          "body": { "en": "`fastboot flash dtbo dtbo-xiaomi-olive.img`. Without it the stock bootloader patches lk2nd's device tree with the stock overlay and refuses to start it." }
+        },
+        {
+          "title": { "en": "Write lk2nd to boot" },
+          "body": { "en": "`fastboot flash boot lk2nd-msm8952.img`. Only dtbo, boot and userdata: never write to aboot, sbl1, rpm, tz or modem." }
+        },
+        {
+          "title": { "en": "Start lk2nd fastboot" },
+          "body": { "en": "`fastboot reboot`, and hold Volume Down while the phone starts. The lk2nd menu appears." }
+        },
+        {
+          "title": { "en": "Write Cheip OS to userdata" },
+          "body": { "en": "`fastboot flash userdata xiaomi-olive.img`. A few minutes." }
+        },
+        {
+          "title": { "en": "Restart" },
+          "body": { "en": "`fastboot reboot`. The first start takes longer." }
+        }
+      ],
+      "revert": {
+        "en": "Start fastboot (Volume Down + Power) and flash a stock MIUI fastboot ROM for olive with Mi Flash; it restores dtbo, boot and the rest."
+      }
+    }
+  }
+}

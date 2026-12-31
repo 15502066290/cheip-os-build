@@ -1,0 +1,18 @@
+# Maintainer: 15502066290 <15502066290@users.noreply.github.com>
+pkgname=cheip-device-xiaomi-olive
+pkgver=0.1.0
+pkgrel=1
+pkgdesc="Cheip OS on the Redmi 8 (olive): session settings; display, touch, charger and audio are the next steps"
+url="https://github.com/cheipstudio-cmyk/cheip-os"
+arch="noarch"
+license="GPL-3.0-or-later"
+depends="cheip-shell postmarketos-ui-cheip openrc"
+install="$pkgname.post-install"
+source="shell.env"
+options="!check"
+
+package() {
+	install -Dm644 "$srcdir"/shell.env "$pkgdir"/var/lib/cheip/shell.env
+}
+
+sha512sums="SKIP"
